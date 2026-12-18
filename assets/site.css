@@ -21,9 +21,11 @@ p{margin:0 0 1em}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:var(--ink)}
-.hdr{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:80px}
+.hdr .logo{justify-self:start}
+.hdr-end{justify-self:end;display:flex;align-items:center;gap:8px}
 .logo img{height:56px;width:auto}
-#menu>ul{list-style:none;display:flex;gap:26px;align-items:center;margin:0;padding:0}
+#menu>ul{list-style:none;display:flex;gap:34px;align-items:center;margin:0;padding:0}
 #menu a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500}
 #menu a:hover{opacity:.8}
 .dd{position:relative}
@@ -33,7 +35,7 @@ p{margin:0 0 1em}
 #menu .dd ul a:hover{background:var(--gray);opacity:1}
 .dd ul::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px} /* hover bridge */
 .dd:hover ul,.dd:focus-within ul{display:block}
-.nav-cta{padding:10px 20px!important}
+.nav-cta{padding:11px 22px!important;margin:0!important;font-size:.88rem!important}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
 .menu-btn span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
 
@@ -72,6 +74,9 @@ p{margin:0 0 1em}
 .txt + .btn,.txt + .inline{margin-top:16px}
 .wrap>.stack + .stack,.wrap>.stack + .panel,.wrap>.panel + .stack{margin-top:64px}
 .panel{padding:30px;border-radius:var(--radius)}
+/* tiles that are just a title (e.g. the home page service tiles): center it */
+.panel:has(>.stack>:is(h3,h4,h5):only-child){display:flex;align-items:center;justify-content:center;text-align:center}
+.panel>.stack>:is(h3,h4,h5):only-child{margin:0}
 .panel.has-bg{min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
 .panel.tint{background:var(--gray)}
 .col>.stack,.col>.panel{height:100%}
@@ -172,7 +177,9 @@ legend{font-weight:600;font-size:.92rem;margin-bottom:6px}
 }
 @media (max-width:760px){
   body{font-size:16px}
+  .hdr{grid-template-columns:auto 1fr;min-height:76px}
   .menu-btn{display:block}
+  .nav-cta{padding:9px 14px!important;font-size:.8rem!important}
   #menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--ink);padding:10px 22px 24px}
   #menu.open{display:block}
   #menu>ul{flex-direction:column;align-items:flex-start;gap:4px}
