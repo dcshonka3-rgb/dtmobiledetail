@@ -10,11 +10,13 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--navy2)}
 h1,h2,h3,h4,h5,h6{line-height:1.15;margin:0 0 .5em;font-weight:700}
 h1{font-size:clamp(2rem,4.6vw,3.3rem);text-transform:uppercase;letter-spacing:.01em}
-h2{font-size:clamp(1.6rem,3.2vw,2.5rem)}
-h3{font-size:1.35rem}
-h4{font-size:1.1rem;text-transform:uppercase;letter-spacing:.03em}
-h5{font-size:1rem;text-transform:uppercase;letter-spacing:.04em}
-h6{font-size:.95rem}
+h2,.h2{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+h3,.h3{font-size:1.35rem;text-transform:none;letter-spacing:normal}
+h4,.h4{font-size:1.1rem;text-transform:uppercase;letter-spacing:.03em}
+h5,.h5{font-size:1rem;text-transform:uppercase;letter-spacing:.04em}
+h6,.h6{font-size:.95rem}
+.hd{line-height:1.15;margin:0 0 .5em;font-weight:700} /* looks like a heading, reads as text */
+picture{display:contents}
 p{margin:0 0 1em}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 .narrow{max-width:820px}
@@ -57,10 +59,14 @@ p{margin:0 0 1em}
 .sec + .sec:not(.dark):not(.tint){padding-top:24px}
 .sec.tint{background:var(--gray)}
 .dark{color:#fff}
-.dark h1,.dark h2,.dark h3,.dark h4,.dark h5,.dark h6,.dark a:not(.btn){color:#fff}
+.dark h1,.dark h2,.dark h3,.dark h4,.dark h5,.dark h6,.dark .hd,.dark a:not(.btn){color:#fff}
 .sec.navy,.panel.navy{background:var(--navy)}
 .sec.black,.panel.black{background:var(--ink)}
 .has-bg{position:relative;background:var(--bg) center/cover no-repeat;isolation:isolate}
+@supports (background-image:image-set(url('a.avif') type('image/avif'))){
+  .has-bg{background-image:var(--bga,var(--bg))}
+  @media (max-width:760px){.has-bg{background-image:var(--bgs,var(--bg))}}
+}
 .has-bg::before{content:"";position:absolute;inset:0;background:rgba(10,12,30,.58);z-index:-1}
 .hero{min-height:72vh;display:flex;align-items:center;text-align:center;padding:90px 0}
 .hero .wrap{width:100%}
@@ -80,8 +86,8 @@ p{margin:0 0 1em}
 .wrap>.stack + .stack,.wrap>.stack + .panel,.wrap>.panel + .stack{margin-top:64px}
 .panel{padding:30px;border-radius:var(--radius)}
 /* tiles that are just a title (e.g. the home page service tiles): center it */
-.panel:has(>.stack>:is(h3,h4,h5):only-child){display:flex;align-items:center;justify-content:center;text-align:center}
-.panel>.stack>:is(h3,h4,h5):only-child{margin:0}
+.panel:has(>.stack>:is(h2,h3,h4,h5):only-child){display:flex;align-items:center;justify-content:center;text-align:center}
+.panel>.stack>:is(h2,h3,h4,h5):only-child{margin:0}
 .panel.has-bg{min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
 .panel.tint{background:var(--gray)}
 .col>.stack,.col>.panel{height:100%}
@@ -94,7 +100,7 @@ h1 a:hover,h2 a:hover,h3 a:hover,h4 a:hover,h5 a:hover,h6 a:hover{text-decoratio
 .cards-wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card.plain{padding:0;border:0;box-shadow:none;background:none}
 .card.plain .pic img{aspect-ratio:16/10;max-height:none}
-.card.plain h3{font-size:1.15rem;margin-top:10px}
+.card.plain :is(h2,h3){font-size:1.15rem;margin-top:10px}
 .txt>*:last-child{margin-bottom:0}
 .txt ul{padding-left:1.2em}
 
@@ -102,7 +108,9 @@ h1 a:hover,h2 a:hover,h3 a:hover,h4 a:hover,h5 a:hover,h6 a:hover{text-decoratio
 .cards-sm{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.06);display:flex;flex-direction:column}
 .cards-sm .card{padding:16px;box-shadow:none;background:var(--gray);border:0}
-.cards-sm .card h5,.cards-sm .card h4{margin:0}
+.cards-sm .card :is(h3,h4,h5){margin:0}
+.card .from{font-weight:700;color:var(--navy);margin-bottom:.5em}
+.card>p:last-child{margin:auto 0 0}
 .card .stack{height:100%}
 .card .btn{margin-top:auto;align-self:flex-start}
 .card .pic img{aspect-ratio:4/3}
