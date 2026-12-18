@@ -44,6 +44,11 @@ p{margin:0 0 1em}
 .btn:hover{background:var(--navy2);border-color:var(--navy2)}
 .btn-alt{background:#fff;color:var(--ink)!important;border-color:#fff}
 .btn-alt:hover{background:var(--gray);border-color:var(--gray)}
+/* on navy, a navy button disappears: main button turns white, Call Now becomes a white outline */
+.navy .btn:not(.btn-alt):not(.btn-ghost){background:#fff;color:var(--navy)!important;border-color:#fff}
+.navy .btn:not(.btn-alt):not(.btn-ghost):hover{background:var(--gray);border-color:var(--gray)}
+.navy .btn-alt{background:transparent;color:#fff!important;border-color:#fff}
+.navy .btn-alt:hover{background:rgba(255,255,255,.12);border-color:#fff}
 .btn-ghost{background:transparent;color:var(--navy)!important;border-color:var(--navy)}
 .btn-ghost:hover{background:var(--navy);color:#fff!important}
 
