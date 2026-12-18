@@ -28,8 +28,10 @@ p{margin:0 0 1em}
 #menu a:hover{opacity:.8}
 .dd{position:relative}
 .dd>a::after{content:"▾";font-size:.7em;margin-left:5px}
-.dd ul{display:none;position:absolute;top:100%;left:-14px;background:#fff;list-style:none;margin:0;padding:8px 0;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:var(--radius)}
-.dd ul a{color:var(--ink);display:block;padding:9px 18px}
+.dd ul{display:none;position:absolute;top:calc(100% + 10px);left:-14px;background:#fff;list-style:none;margin:0;padding:8px 0;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:var(--radius)}
+#menu .dd ul a{color:var(--ink);display:block;padding:9px 18px;white-space:nowrap}
+#menu .dd ul a:hover{background:var(--gray);opacity:1}
+.dd ul::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px} /* hover bridge */
 .dd:hover ul,.dd:focus-within ul{display:block}
 .nav-cta{padding:10px 20px!important}
 .menu-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}
@@ -67,6 +69,8 @@ p{margin:0 0 1em}
 .inline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hero .inline,.hero .row{justify-content:center}
 .stack>.inline{margin:6px 0}
+.txt + .btn,.txt + .inline{margin-top:16px}
+.wrap>.stack + .stack,.wrap>.stack + .panel,.wrap>.panel + .stack{margin-top:64px}
 .panel{padding:30px;border-radius:var(--radius)}
 .panel.has-bg{min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
 .panel.tint{background:var(--gray)}
@@ -174,7 +178,9 @@ legend{font-weight:600;font-size:.92rem;margin-bottom:6px}
   #menu>ul{flex-direction:column;align-items:flex-start;gap:4px}
   #menu a{display:block;padding:8px 0;font-size:1.05rem}
   .dd ul{display:block;position:static;box-shadow:none;background:none;padding:0 0 0 14px}
-  .dd ul a{color:#cfcfd4;padding:6px 0}
+  #menu .dd ul a{color:#cfcfd4;padding:6px 0}
+  #menu .dd ul a:hover{background:none}
+  .dd ul::before{display:none}
   .row>.col{flex:1 1 100%!important}
   .f2,.ftr{grid-template-columns:1fr}
   .sec{padding:52px 0}
