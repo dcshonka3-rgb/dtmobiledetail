@@ -36,3 +36,18 @@ document.addEventListener('click', e => {
     gtag('event', 'conversion', {send_to: 'AW-11466071082/QUjZCL3hus4dEKq4udsq'});
   }
 });
+
+// The hacked site (before 12/16/2026) told browsers to keep these two casino pages for 31 days.
+// Once per browser, download the real ones over any saved copy. Safe to delete after 1/20/2027.
+addEventListener('load', async () => {
+  if (Date.now() > Date.UTC(2027, 0, 20)) return;
+  try {
+    if (localStorage.getItem('oldPagesCleared')) return;
+    for (const p of ['/car-detailing/', '/paint-correction/']) {
+      const r = await fetch(p, {cache: 'reload'});
+      if (!r.ok) return;
+      await r.text();
+    }
+    localStorage.setItem('oldPagesCleared', '1');
+  } catch {}
+});
