@@ -32,7 +32,7 @@ document.addEventListener('click', e => {
     gtag('event', 'book_online_click', {link_url: h});
     gtag('event', 'conversion', {send_to: 'AW-11466071082/pR4RCLrhus4dEKq4udsq'});
   } else if (h.startsWith('tel:')) {
-    gtag('event', 'phone_click', {link_url: h});
+    gtag('event', 'phone_click', {link_url: h, link_id: String(Date.now())});   // the exact time, so dt-numbers/dt_taps.py can match the tap to the call
     gtag('event', 'conversion', {send_to: 'AW-11466071082/QUjZCL3hus4dEKq4udsq'});
   }
 });
